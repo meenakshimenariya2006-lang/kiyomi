@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day My Love 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Georgia', cursive;
+  background: black;
+  color: white;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scene.active { display: flex; }
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.6);
+  z-index: -2;
+}
+
+/* Falling petals */
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 22px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+}
+.petal span {
+  font-size: 10px;
+  display: block;
+  color: pink;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Text styles */
+.title {
+  font-size: 2.6em;
+  color: #ffd1dc;
+  text-shadow: 0 0 25px #ff6b81;
+  max-width: 90%;
+}
+
+.btn-rose {
+  margin-top: 30px;
+  background: radial-gradient(circle, #ff5f7e, #b3001b);
+  border: none;
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(255,105,135,0.8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Tap petals */
+.tap-petal {
+  position: absolute;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+.shayari {
+  position: absolute;
+  bottom: 12%;
+  width: 100%;
+  font-size: 1.2em;
+  color: #ffd6e0;
+  text-shadow: 0 0 15px black;
+}
+
+/* Letter */
+.letter {
+  background: rgba(255,182,193,0.12);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 85%;
+  line-height: 1.8;
+  box-shadow: 0 0 30px rgba(255,105,135,0.4);
+}
+
+/* Slideshow */
+.slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+.slide img {
+  width: 80%;
+  max-height: 60vh;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,0,0,0.6);
+}
+.caption {
+  margin-top: 15px;
+  font-size: 1.1em;
+  color: #ffccd5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌹 SCENE 1 -->
+<div class="scene active" id="scene1">
+  <div class="bg" style="background-image:url('bg1.jpg')"></div>
+  <div>
+    <div class="title">
+      Happy Rose Day, my love 🌹<br>
+      Every beat of my heart blooms for you
+    </div>
+    <button class="btn-rose" onclick="nextScene(2)">Tap to<br>Continue</button>
+  </div>
+</div>
+
+<!-- 🌹 SCENE 2 -->
+<div class="scene" id="scene2">
+  <div class="bg" style="background-image:url('bg2.jpg')"></div>
+  <div class="shayari" id="shayariText"></div>
+</div>
+
+<!-- 🌹 SCENE 3 -->
+<div class="scene" id="scene3">
+  <div class="bg" style="background-image:url('bg3.jpg')"></div>
+  <div class="letter">
+    <h2>My Love,</h2>
+    <p>
+      I don’t know when you became my habit… but now every thought of mine
+      begins with you and ends with you.
+      <br><br>
+      You are the calm my heart looks for, the warmth my soul needs,
+      and the love I never want to lose.
+      <br><br>
+      In a world that feels loud and uncertain,
+      your presence feels like home — safe, quiet, and meant for me.
+      <br><br>
+      Loving you is not a choice anymore,
+      it’s the most natural thing my heart knows how to do.
+    </p>
+    <p style="margin-top:20px;">
+      Forever yours,<br>
+      <b>Kiyomi 🐱💗</b>
+    </p>
+    <button class="btn-rose" onclick="nextScene(4)">Tap to<br>Continue</button>
+  </div>
+</div>
+
+<!-- 🌹 SCENE 4 -->
+<div class="scene" id="scene4">
+  <div class="bg" style="background-image:url('bg4.jpg')"></div>
+
+  <div class="slide active">
+    <img src="img1.jpg">
+    <div class="caption">my kitty 🐱</div>
+  </div>
+  <div class="slide">
+    <img src="img2.jpg">
+    <div class="caption">my kitty 🐱</div>
+  </div>
+  <div class="slide">
+    <img src="img3.jpg">
+    <div class="caption">my kitty 🐱</div>
+  </div>
+  <div class="slide">
+    <img src="img4.jpg">
+    <div class="caption">my kitty 🐱</div>
+  </div>
+  <div class="slide">
+    <img src="img5.jpg">
+    <div class="caption">my kitty 🐱</div>
+  </div>
+</div>
+
+<script>
+/* Scene control */
+function nextScene(n){
+  document.querySelector('.scene.active').classList.remove('active');
+  document.getElementById('scene'+n).classList.add('active');
+  if(n===2) startPetals();
+}
+
+/* Falling petals everywhere */
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='petal';
+  p.innerHTML='🌸<span>love you kitty</span>';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(6+Math.random()*5)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+},350);
+
+/* Tap petals scene */
+const lines=[
+ "Your eyes are something… that pull me in them deep and deep",
+ "Your arms are the most tranquillising in the world",
+ "You are the only wish I make every day",
+ "You are my home",
+ "Life became beautiful with you"
+];
+let index=0;
+
+function startPetals(){
+  for(let i=0;i<5;i++){
+    const r=document.createElement('div');
+    r.className='tap-petal';
+    r.innerHTML='🌹';
+    r.style.left=(15+i*15)+'vw';
+    r.style.top='30vh';
+    r.onclick=()=>{
+      r.style.top='70vh';
+      document.getElementById('shayariText').innerText=lines[index];
+      index++;
+      if(index===5){
+        setTimeout(()=>nextScene(3),1500);
+      }
+    };
+    scene2.appendChild(r);
+  }
+}
+
+/* Slideshow */
+let slide=0;
+setInterval(()=>{
+  const slides=document.querySelectorAll('.slide');
+  slides.forEach(s=>s.style.display='none');
+  slide=(slide+1)%slides.length;
+  slides[slide].style.display='flex';
+},3000);
+</script>
+
+</body>
+</html>
